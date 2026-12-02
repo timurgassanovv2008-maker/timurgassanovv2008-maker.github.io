@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>SiteLab — сайты в Алматы</title>
+<meta name="description" content="SiteLab делает сайты для мастеров и малого бизнеса в Алматы: 3D, калькулятор цены, заявки в WhatsApp. Готовый сайт за 3–5 дней.">
+<meta property="og:title" content="SiteLab — сайты для мастеров и малого бизнеса в Алматы">
+<meta property="og:description" content="Сайты с 3D, калькулятором цены и кнопкой WhatsApp. Готовый сайт за 3–5 дней.">
+<meta property="og:image" content="img/mebel-desktop.webp">
+<meta name="theme-color" content="#ffffff">
+<script>try { if (localStorage.getItem("sitelab-theme") === "dark") document.documentElement.setAttribute("data-site-theme", "dark"); } catch (e) {}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE   occasion: a small studio's shop window — confident, plain, concrete
+   IDEA    a lab bench: finished sites laid out as specimens, each with a label saying what it does
+   PICTURE the two real sites on devices (laptop + phone) on a mint field, tagged with what each feature gives the client
+   COLOUR  white ground, near-black ink, one mint field #b8f5d0; night: black ground, mint as ink
+   TYPE    Unbounded 700 for headings + Onest for text
+   LAYOUT  laptop: title across the top with three facts on the right, devices full-width beneath;
+           phone: title, buttons, devices, then works stacked */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --ink: #0e100f;
+  --muted: #5b625e;
+  --line: #e3e6e3;
+  --soft: #f3f5f3;
+  --mint: #b8f5d0;
+  --mint-ink: #0e100f;
+  --accent: #0e100f;
+  --accent-ink: #ffffff;
+  --wa: #1fa855;
+  --gutter: max(5vw, 16px);
+}
+:root[data-site-theme=dark] {
+  color-scheme: dark;
+  --bg: #0b0c0b;
+  --ink: #eef2ef;
+  --muted: #9aa39d;
+  --line: #262a27;
+  --soft: #151816;
+  --mint: #163a27;
+  --mint-ink: #b8f5d0;
+  --accent: #b8f5d0;
+  --accent-ink: #0b0c0b;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 Onest, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased; transition: background-color .3s, color .3s; }
+body::before { content: ""; position: fixed; inset: 0 0 auto 0; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 60; }
+h1, h2, h3 { margin: 0; font-family: Unbounded, Onest, system-ui, sans-serif; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+p { margin: 0; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--ink) 40%, transparent); outline-offset: 2px; }
+.wrap { max-width: 1240px; margin-inline: auto; padding-left: max(var(--gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); }
+.ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 14px; border: 1.5px solid transparent; font-weight: 600; font-size: 16px; text-decoration: none; cursor: pointer; white-space: nowrap; transition: transform .15s, background .2s, border-color .2s; }
+.btn:active { transform: translateY(1px); }
+.btn-main { background: var(--accent); color: var(--accent-ink); }
+.btn-main:hover { background: color-mix(in srgb, var(--accent) 85%, var(--bg)); }
+.btn-line { border-color: color-mix(in srgb, var(--ink) 25%, transparent); }
+.btn-line:hover { border-color: var(--ink); }
+
+/* шапка */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.top-in { display: flex; align-items: center; gap: 12px; height: 72px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; font-family: Unbounded, Onest, sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.02em; }
+.logo i { font-style: normal; color: var(--muted); font-weight: 500; }
+.mark { width: 34px; height: 34px; border-radius: 10px; background: var(--mint); color: var(--mint-ink); display: grid; place-items: center; }
+.mark .ic { width: 20px; height: 20px; stroke-width: 2; }
+.nav { display: flex; gap: 4px; margin-right: 8px; }
+.nav a { padding: 10px 12px; border-radius: 10px; text-decoration: none; color: var(--muted); font-weight: 500; }
+.nav a:hover { color: var(--ink); background: var(--soft); }
+.sq { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border: 1.5px solid var(--line); border-radius: 12px; background: var(--bg); cursor: pointer; }
+.sq:hover { border-color: var(--ink); }
+.sq .ic { grid-area: 1 / 1; transition: opacity .25s, transform .35s; }
+.sq .i-sun { opacity: 0; transform: rotate(-60deg) scale(.6); }
+:root[data-site-theme=dark] .sq .i-moon { opacity: 0; transform: rotate(60deg) scale(.6); }
+:root[data-site-theme=dark] .sq .i-sun { opacity: 1; transform: none; }
+.top .btn { min-height: 48px; padding: 0 18px; }
+.top .btn .ic { width: 20px; height: 20px; }
+
+/* первый экран */
+.hero { padding-block: clamp(36px, 6vw, 72px) clamp(28px, 4vw, 48px); }
+.hero-grid { display: grid; gap: 32px 48px; grid-template-columns: minmax(0, 1fr); align-items: end; }
+.hero h1 { font-size: clamp(30px, 3.9vw, 50px); max-width: 17ch; }
+.lead { margin-top: 20px; font-size: clamp(17px, 1.5vw, 19px); color: var(--muted); max-width: 52ch; }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.facts li { display: grid; gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.facts b { font-family: Unbounded, Onest, sans-serif; font-size: 22px; letter-spacing: -0.02em; white-space: nowrap; }
+.facts span { color: var(--muted); font-size: 15px; }
+@media (min-width: 980px) { .hero-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); } }
+
+/* стенд с устройствами */
+.bench { background: var(--mint); padding-block: clamp(28px, 5vw, 64px) clamp(40px, 6vw, 80px); overflow: hidden; }
+.stage { position: relative; max-width: 1080px; margin-inline: auto; }
+.laptop { width: 80%; }
+.screen { border: clamp(6px, 1vw, 12px) solid #101211; border-bottom-width: clamp(10px, 1.6vw, 18px); border-radius: clamp(10px, 1.4vw, 18px) clamp(10px, 1.4vw, 18px) 0 0; background: #101211; aspect-ratio: 16 / 10; overflow: hidden; }
+.screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.base { height: clamp(10px, 1.6vw, 18px); margin: 0 -5%; background: linear-gradient(#d7dad8, #a9adab); border-radius: 0 0 14px 14px; position: relative; }
+.base::after { content: ""; position: absolute; left: 50%; top: 0; width: 16%; height: 40%; transform: translateX(-50%); background: #9a9e9c; border-radius: 0 0 8px 8px; }
+.phone { border: clamp(5px, .8vw, 9px) solid #101211; border-radius: clamp(20px, 3vw, 38px); background: #101211; aspect-ratio: 390 / 844; overflow: hidden; box-shadow: 0 30px 60px -30px rgb(0 0 0 / .45); }
+.phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: clamp(15px, 2.3vw, 30px); }
+.stage .phone { position: absolute; right: 0; bottom: -6%; width: 25%; }
+.tag { position: absolute; display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: var(--bg); color: var(--ink); font-size: 14.5px; font-weight: 500; white-space: nowrap; box-shadow: 0 8px 24px -12px rgb(0 0 0 / .35); }
+.tag::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--wa); flex: none; }
+.t1 { left: 3%; top: 38%; }
+.t2 { left: 44%; top: -2%; }
+.t3 { right: 21%; bottom: 14%; }
+.t4 { right: 6%; top: 8%; }
+
+/* разделы */
+.band { padding-block: clamp(56px, 8vw, 104px); }
+.band-soft { background: var(--soft); }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 40px; margin-bottom: clamp(28px, 4vw, 48px); }
+.head h2 { font-size: clamp(26px, 3.2vw, 40px); max-width: 18ch; }
+.head p { color: var(--muted); font-size: 17px; max-width: 46ch; }
+
+.case { display: grid; gap: clamp(24px, 4vw, 56px); grid-template-columns: minmax(0, 1fr); align-items: center; padding-block: clamp(28px, 4vw, 48px); border-top: 1px solid var(--line); }
+.case:first-of-type { border-top: 0; padding-top: 0; }
+@media (min-width: 900px) { .case { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } .case.flip .media-col { order: 2; } }
+.media { position: relative; background: var(--mint); border-radius: 24px; padding: clamp(20px, 3vw, 36px) clamp(20px, 3vw, 36px) clamp(32px, 5vw, 56px); }
+.media .laptop { width: 82%; }
+.media .phone { position: absolute; right: 5%; bottom: 7%; width: 22%; }
+.kind { color: var(--muted); font-weight: 500; }
+.case h3 { margin-top: 8px; font-size: clamp(22px, 2.4vw, 30px); }
+.case > div > p { margin-top: 14px; color: var(--muted); font-size: 17px; }
+.feat { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 10px; }
+.feat li { display: flex; gap: 12px; align-items: flex-start; }
+.feat .ic { width: 22px; height: 22px; margin-top: 1px; padding: 3px; border-radius: 50%; background: var(--mint); color: var(--mint-ink); stroke-width: 3; }
+.case .acts { margin-top: 24px; }
+.chars { width: 100%; height: auto; margin-top: 16px; border-radius: 16px; background: #f4f1ec; }
+
+.next { margin-top: clamp(24px, 3vw, 40px); display: grid; gap: 20px 40px; grid-template-columns: minmax(0, 1fr); align-items: center; padding: clamp(24px, 4vw, 44px); border: 2px dashed color-mix(in srgb, var(--ink) 30%, transparent); border-radius: 24px; }
+@media (min-width: 900px) { .next { grid-template-columns: minmax(0, 1fr) auto; } }
+.next h3 { font-size: clamp(20px, 2.2vw, 26px); }
+.next p { margin-top: 10px; color: var(--muted); }
+.niches { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.niches span { padding: 7px 14px; border-radius: 999px; background: var(--soft); font-size: 14.5px; }
+
+.grid4 { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1040px) { .grid4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.item { background: var(--bg); border-radius: 18px; padding: 22px; border: 1px solid var(--line); }
+.item .ic { width: 28px; height: 28px; stroke-width: 1.6; }
+.item h3 { margin-top: 16px; font-size: 16px; line-height: 1.3; letter-spacing: -0.01em; }
+.item p { margin-top: 6px; color: var(--muted); font-size: 15px; }
+.price { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; padding: 22px 26px; border-radius: 18px; background: var(--mint); color: var(--mint-ink); }
+.price b { font-family: Unbounded, Onest, sans-serif; font-size: 20px; letter-spacing: -0.02em; }
+.price p { margin-top: 4px; }
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); counter-reset: s; }
+@media (min-width: 640px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1040px) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.steps li { position: relative; padding: 24px 22px 22px; border-radius: 18px; border: 1px solid var(--line); }
+.steps li::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-family: Unbounded, Onest, sans-serif; font-weight: 700; }
+.steps h3 { margin-top: 18px; font-size: 17px; letter-spacing: -0.01em; }
+.steps p { margin-top: 6px; color: var(--muted); font-size: 15px; }
+.steps small { display: inline-block; margin-top: 12px; padding: 4px 10px; border-radius: 999px; background: var(--soft); font-size: 13.5px; font-weight: 500; }
+
+.faq { display: grid; gap: 16px 40px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 820px) { .faq { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.faq div { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.faq h3 { font-size: 17px; letter-spacing: -0.01em; line-height: 1.3; }
+.faq p { margin-top: 8px; color: var(--muted); }
+
+.cta { background: var(--accent); color: var(--accent-ink); }
+.cta-in { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding-block: clamp(44px, 6vw, 72px); }
+.cta h2 { font-size: clamp(24px, 3vw, 38px); max-width: 20ch; }
+.cta p { margin-top: 10px; opacity: .8; font-size: 17px; }
+.cta .btn { background: var(--mint); color: #0e100f; }
+:root[data-site-theme=dark] .cta .btn { background: #0b0c0b; color: #b8f5d0; }
+
+.foot { padding-block: 36px; }
+.foot-in { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; }
+.foot .logo { margin-right: 0; }
+.contacts { display: flex; flex-wrap: wrap; gap: 10px 28px; color: var(--muted); }
+.contacts a { color: var(--ink); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.wa-float { display: none; }
+
+@media (max-width: 899px) {
+  .nav { display: none; }
+}
+@media (max-width: 700px) {
+  .tag { display: none; }
+  .stage .phone { width: 27%; }
+}
+@media (max-width: 560px) {
+  .top-in { height: 64px; gap: 8px; }
+  .top .btn span { display: none; }
+  .top .btn { width: 44px; padding: 0; min-height: 44px; }
+  .sq { width: 44px; height: 44px; }
+  .logo { font-size: 18px; }
+  .mark { width: 30px; height: 30px; }
+  .acts .btn { flex: 1 1 100%; }
+  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .facts li { padding: 12px 0; border-bottom: 0; }
+  .facts b { font-size: 16px; }
+  .facts span { font-size: 13.5px; line-height: 1.35; }
+  .wa-float { display: grid; place-items: center; position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 58px; height: 58px; border-radius: 50%; background: var(--wa); color: #fff; box-shadow: 0 10px 24px -8px rgb(0 0 0 / .45); z-index: 40; }
+  .wa-float .ic { width: 30px; height: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition-duration: .01ms !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 2.5h6M10 2.5v6.2L4.6 18.4A2 2 0 0 0 6.4 21.5h11.2a2 2 0 0 0 1.8-3.1L14 8.7V2.5"/><path d="M7.5 15h9"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.76 4.88-1.28A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-2.9.76.78-2.83-.2-.3A8.2 8.2 0 1 1 12 20.2z"/><path fill="currentColor" stroke="none" d="M16.5 14.1c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.1-.5.12-.12.26-.3.38-.44.13-.15.17-.25.25-.42.09-.17.05-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.43h-.48a.92.92 0 0 0-.67.31c-.23.25-.88.86-.88 2.1s.9 2.44 1.03 2.6c.12.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.1-.23-.17-.48-.29z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.1A8.5 8.5 0 1 1 9.9 3.5a6.8 6.8 0 0 0 10.6 10.6z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="m12.5 4.5 7 7"/><path d="M16 3a2.1 2.1 0 0 1 3 3L9 16l-4 1 1-4z"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5a14 14 0 0 1 0 19M12 2.5a14 14 0 0 0 0 19"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19.5 10c0 5.5-7.5 11.5-7.5 11.5S4.5 15.5 4.5 10a7.5 7.5 0 0 1 15 0z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#top" aria-label="SiteLab — на главную"><span class="mark"><svg class="ic" aria-hidden="true"><use href="#i-flask"/></svg></span>SiteLab<i>.kz</i></a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#works">Работы</a>
+      <a href="#included">Что входит</a>
+      <a href="#how">Как работаем</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <button class="sq" id="themeBtn" type="button" aria-pressed="false" aria-label="Включить тёмную тему" title="Тёмная тема">
+      <svg class="ic i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      <svg class="ic i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+    </button>
+    <a class="btn btn-main" data-msg="Здравствуйте! Хочу сайт для своего бизнеса." href="https://wa.me/77759641777" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span>Написать</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Сайты для мастеров и малого бизнеса в Алматы</h1>
+        <p class="lead">Делаем сайты с 3D, калькулятором цены и кнопкой WhatsApp. Клиент сам видит, сколько стоит услуга, и пишет вам — заявки приходят прямо в телефон.</p>
+        <div class="acts">
+          <a class="btn btn-main" data-msg="Здравствуйте! Хочу сайт для своего бизнеса." href="https://wa.me/77759641777" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Обсудить сайт в WhatsApp</a>
+          <a class="btn btn-line" href="#works">Смотреть работы</a>
+        </div>
+      </div>
+      <ul class="facts">
+        <li><b>3–5 дней</b><span>от заявки до готового сайта</span></li>
+        <li><b>3D</b><span>интерактив, которого нет у конкурентов</span></li>
+        <li><b>WhatsApp</b><span>заявки с сайта сразу вам в телефон</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bench" aria-label="Наши сайты на компьютере и телефоне">
+    <div class="wrap">
+      <div class="stage">
+        <div class="laptop">
+          <div class="screen"><img src="img/mebel-desktop.webp" alt="Сайт сборки мебели: 3D-комната, карточка шкафа с ценой и кнопкой WhatsApp" width="1440" height="900"></div>
+          <div class="base"></div>
+        </div>
+        <div class="phone"><img src="img/bliss-mobile.webp" alt="Сайт химчистки мягкой мебели на телефоне: 3D-диван и выбор услуги" width="390" height="844" loading="lazy"></div>
+        <span class="tag t1">Нажали на шкаф — увидели цену</span>
+        <span class="tag t2">Кнопка «Заказать» ведёт в WhatsApp</span>
+        <span class="tag t3">Расчёт стоимости онлайн</span>
+        <span class="tag t4">Удобно с телефона</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="works" aria-labelledby="worksTitle">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="worksTitle">Работы</h2>
+        <p>Каждый сайт можно открыть и потрогать: покрутить 3D, посчитать цену, оставить заявку.</p>
+      </div>
+
+      <article class="case">
+        <div class="media">
+          <div class="laptop">
+            <div class="screen"><img src="img/mebel-desktop.webp" alt="Первый экран сайта сборки мебели" width="1440" height="900" loading="lazy"></div>
+            <div class="base"></div>
+          </div>
+          <div class="phone"><img src="img/mebel-mobile.webp" alt="Сайт сборки мебели на телефоне" width="390" height="844" loading="lazy"></div>
+        </div>
+        <div>
+          <span class="kind">Сборка мебели · Алматы</span>
+          <h3>Сайт мастера по сборке мебели</h3>
+          <p>Вместо скучного прайса — 3D-квартира. Клиент нажимает на шкаф, кровать или кухню и сразу видит цену сборки.</p>
+          <ul class="feat">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>3D-комната: мебель подсвечивается и «разбирается» на детали</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Калькулятор: расчёт уходит мастеру в WhatsApp одной кнопкой</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Прайс, частые вопросы, светлая и тёмная тема</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Быстро открывается на телефоне, без конструкторов</li>
+          </ul>
+          <div class="acts">
+            <a class="btn btn-main" href="https://timurgassanovv2008-maker.github.io/sborka.mebeli/" target="_blank" rel="noopener">Открыть сайт<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="case flip">
+        <div class="media-col">
+        <div class="media">
+          <div class="laptop">
+            <div class="screen"><img src="img/bliss-desktop.webp" alt="Первый экран сайта химчистки: выбор мебели и 3D-диван" width="1440" height="900" loading="lazy"></div>
+            <div class="base"></div>
+          </div>
+          <div class="phone"><img src="img/bliss-mobile.webp" alt="Сайт химчистки на телефоне" width="390" height="844" loading="lazy"></div>
+        </div>
+        <img class="chars" src="img/bliss-characters.webp" alt="3D-персонажи BLISS: диван, кресло, матрас, стул и пуф" width="2000" height="800" loading="lazy">
+        </div>
+        <div>
+          <span class="kind">Химчистка мягкой мебели</span>
+          <h3>BLISS — выездная химчистка мебели</h3>
+          <p>Сайт с личным кабинетом владельца. Клиент выбирает диван или кресло, видит примерную цену и оставляет заявку с фото, а владелец согласует время и цену у себя в кабинете.</p>
+          <ul class="feat">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>3D-персонажи мебели: моргают и машут клиенту</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Корзина из нескольких предметов и заявка с фото</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Клиент следит за заявкой по личной ссылке</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Кабинет: заявки, статусы, цены, звонок и WhatsApp</li>
+          </ul>
+          <div class="acts">
+            <a class="btn btn-main" data-msg="Здравствуйте! Покажите, пожалуйста, демо сайта химчистки BLISS." href="https://wa.me/77759641777" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Попросить демо</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="next">
+        <div>
+          <h3>Следующий сайт — ваш</h3>
+          <p>Напишите, чем вы занимаетесь. Покажем, как это будет выглядеть, — с вашими ценами и вашим номером.</p>
+          <div class="niches"><span>Сборка мебели</span><span>Химчистка</span><span>Кухни на заказ</span><span>Ремонт</span><span>Клининг</span><span>Сантехника и электрика</span><span>Красота</span></div>
+        </div>
+        <a class="btn btn-main" data-msg="Здравствуйте! Хочу сайт. Мой бизнес: " href="https://wa.me/77759641777" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Обсудить мой сайт</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-soft" id="included" aria-labelledby="inclTitle">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="inclTitle">Что входит в сайт под ключ</h2>
+        <p>Вы присылаете цены, контакты и фото работ. Всё остальное делаем мы.</p>
+      </div>
+      <div class="grid4">
+        <div class="item"><svg class="ic" aria-hidden="true"><use href="#i-brush"/></svg><h3>Дизайн под ваш бизнес</h3><p>Без шаблонов с конструктора</p></div>
+        <div class="item"><svg class="ic" aria-hidden="true"><use href="#i-text"/></svg><h3>Тексты и цены</h3><p>Напишем понятно для клиента</p></div>
+        <div class="item"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><h3>Заявки в WhatsApp</h3><p>Кнопки с готовым сообщением</p></div>
+        <div class="item"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><h3>Версия для телефона</h3><p>Большинство клиентов приходят с мобильного</p></div>
+        <div class="item"><svg class="ic" aria-hidden="true"><use href="#i-cube"/></svg><h3>3D или калькулятор</h3><p>По желанию — то, что выделит вас среди конкурентов</p></div>
+        <div class="item"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><h3>Домен и размещение</h3><p>Подключим адрес вида вашсайт.kz</p></div>
+        <div class="item"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><h3>2ГИС и Google Карты</h3><p>Карточка компании со ссылкой на сайт</p></div>
+        <div class="item"><svg class="ic" aria-hidden="true"><use href="#i-tool"/></svg><h3>Правки после запуска</h3><p>Месяц бесплатно меняем цены и тексты</p></div>
+      </div>
+      <div class="price">
+        <div>
+          <b>Цена — по запросу</b>
+          <p>Зависит от того, что нужно на сайте. Опишите задачу — назовём стоимость и сроки.</p>
+        </div>
+        <a class="btn btn-main" data-msg="Здравствуйте! Сколько будет стоить сайт? Мой бизнес: " href="https://wa.me/77759641777" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Узнать цену</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how" aria-labelledby="howTitle">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="howTitle">Как мы работаем</h2>
+        <p>От первого сообщения до готового сайта — обычно 3–5 дней.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Пишете в WhatsApp</h3><p>Рассказываете, чем занимаетесь, и присылаете цены.</p><small>10 минут</small></li>
+        <li><h3>Показываем демо</h3><p>Делаем первую версию с вашими ценами и вашим номером.</p><small>1–2 дня</small></li>
+        <li><h3>Дорабатываем</h3><p>Меняем всё, что хотите: тексты, цвета, фото.</p><small>1–2 дня</small></li>
+        <li><h3>Запускаем</h3><p>Подключаем домен, добавляем в 2ГИС и Google Карты.</p><small>1 день</small></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band band-soft" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="head"><h2 id="faqTitle">Частые вопросы</h2></div>
+      <div class="faq">
+        <div><h3>Сколько стоит сайт?</h3><p>Зависит от задачи: простой сайт-визитка стоит дешевле, сайт с 3D или личным кабинетом — дороже. Напишите, что нужно, и мы назовём точную цену.</p></div>
+        <div><h3>Нужно ли платить за хостинг?</h3><p>Для простого сайта размещение обычно бесплатное. Отдельно оплачивается только домен — раз в год.</p></div>
+        <div><h3>Что нужно от меня?</h3><p>Список услуг с ценами, номер WhatsApp, адрес или район работы и несколько фото ваших работ, если они есть.</p></div>
+        <div><h3>Можно потом поменять цены?</h3><p>Да. Первый месяц правки бесплатные, дальше — по договорённости.</p></div>
+        <div><h3>Сайт будет работать на телефоне?</h3><p>Да, каждый сайт мы проверяем на телефоне, планшете и компьютере, в светлой и тёмной теме.</p></div>
+        <div><h3>Как оплатить?</h3><p>Обычно часть до начала работы, остальное — после запуска, когда вы проверили сайт.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="ctaTitle">
+    <div class="wrap cta-in">
+      <div>
+        <h2 id="ctaTitle">Расскажите о своём бизнесе</h2>
+        <p>Покажем, каким может быть ваш сайт.</p>
+      </div>
+      <a class="btn" data-msg="Здравствуйте! Хочу сайт для своего бизнеса." href="https://wa.me/77759641777" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Написать в WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="#top"><span class="mark"><svg class="ic" aria-hidden="true"><use href="#i-flask"/></svg></span>SiteLab<i>.kz</i></a>
+    <div class="contacts">
+      <span>WhatsApp: <a data-msg="Здравствуйте! Хочу сайт для своего бизнеса." href="https://wa.me/77759641777" target="_blank" rel="noopener">+7 775 964 17 77</a></span>
+      <span>Алматы</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" data-msg="Здравствуйте! Хочу сайт для своего бизнеса." href="https://wa.me/77759641777" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg></a>
+
+<script>
+{
+  const WA = '77759641777';
+  document.querySelectorAll('a[data-msg]').forEach((a) => { a.href = `https://wa.me/${WA}?text=${encodeURIComponent(a.dataset.msg)}`; });
+
+  const root = document.documentElement;
+  const btn = document.getElementById('themeBtn');
+  const apply = (dark, save) => {
+    if (dark) root.setAttribute('data-site-theme', 'dark'); else root.removeAttribute('data-site-theme');
+    btn.setAttribute('aria-pressed', String(dark));
+    btn.setAttribute('aria-label', dark ? 'Включить светлую тему' : 'Включить тёмную тему');
+    btn.title = dark ? 'Светлая тема' : 'Тёмная тема';
+    const meta = document.querySelector('meta[name=theme-color]');
+    if (meta) meta.content = dark ? '#0b0c0b' : '#ffffff';
+    if (save) { try { localStorage.setItem('sitelab-theme', dark ? 'dark' : 'light'); } catch (e) { /* без сохранения */ } }
+  };
+  apply(root.getAttribute('data-site-theme') === 'dark', false);
+  btn.addEventListener('click', () => apply(root.getAttribute('data-site-theme') !== 'dark', true));
+}
+</script>
+</body>
+</html>
