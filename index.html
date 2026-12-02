@@ -93,6 +93,11 @@ button { font: inherit; color: inherit; }
 .hero h1 { font-size: clamp(30px, 3.9vw, 50px); max-width: 17ch; }
 .lead { margin-top: 20px; font-size: clamp(17px, 1.5vw, 19px); color: var(--muted); max-width: 52ch; }
 .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.phone-line { display: flex; align-items: center; gap: 8px; margin-top: 18px; color: var(--muted); font-size: 16px; }
+.phone-line .ic { color: var(--wa); }
+.phone-line a { color: var(--ink); font-weight: 600; font-size: 18px; text-decoration: none; white-space: nowrap; }
+.phone-line a:hover { text-decoration: underline; }
+.cta-num { color: inherit; font-weight: 600; white-space: nowrap; }
 .facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
 .facts li { display: grid; gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .facts b { font-family: Unbounded, Onest, sans-serif; font-size: 22px; letter-spacing: -0.02em; white-space: nowrap; }
@@ -256,6 +261,7 @@ button { font: inherit; color: inherit; }
           <a class="btn btn-main" data-msg="Здравствуйте! Хочу сайт для своего бизнеса." href="https://wa.me/77759641777" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Обсудить сайт в WhatsApp</a>
           <a class="btn btn-line" href="#works">Смотреть работы</a>
         </div>
+        <p class="phone-line"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp: <a data-msg="Здравствуйте! Хочу сайт для своего бизнеса." href="https://wa.me/77759641777" target="_blank" rel="noopener">+7 775 964 17 77</a></p>
       </div>
       <ul class="facts">
         <li><b>3–5 дней</b><span>от заявки до готового сайта</span></li>
@@ -409,7 +415,7 @@ button { font: inherit; color: inherit; }
     <div class="wrap cta-in">
       <div>
         <h2 id="ctaTitle">Расскажите о своём бизнесе</h2>
-        <p>Покажем, каким может быть ваш сайт.</p>
+        <p>Покажем, каким может быть ваш сайт. WhatsApp: <a class="cta-num" data-msg="Здравствуйте! Хочу сайт для своего бизнеса." href="https://wa.me/77759641777" target="_blank" rel="noopener">+7 775 964 17 77</a></p>
       </div>
       <a class="btn" data-msg="Здравствуйте! Хочу сайт для своего бизнеса." href="https://wa.me/77759641777" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Написать в WhatsApp</a>
     </div>
